@@ -186,7 +186,7 @@ export const PROJECTS: ProjectItem[] = [
       'Added gateway metrics to observe request throughput and limiting behavior.',
       'Load-tested both algorithms using Locust with five simulated users in a local test environment.',
     ],
-    repoUrl: null,
+    repoUrl: 'https://github.com/adityachillarge005/Distributed-Rate-Limiter-API-Gateway',
     repoPlaceholderLabel: 'Repository URL — Add Link',
     benchmarks: {
       caption: 'Measured local Locust test results · 5 simulated users',
@@ -226,7 +226,7 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented document version management combining Django ORM workflows with raw SQL.',
       'Created SQL-based analytics to track document activity, category distribution, and user access patterns.',
     ],
-    repoUrl: null,
+    repoUrl: 'https://github.com/adityachillarge005/DocuVault',
     repoPlaceholderLabel: 'Repository URL — Add Link',
     architectureType: 'docuvault',
   },
