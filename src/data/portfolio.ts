@@ -95,7 +95,7 @@ export const PROFILE_SHEET_ROWS = [
   {
     label: 'Education',
     value: 'B.E. Information Science',
-    sub: 'SJBIT, Bengaluru · 2023–2027 (8.24/10)',
+    sub: 'SJBIT, Bengaluru · 2023–2027 (8.29/10)',
   },
   {
     label: 'Location',
@@ -293,7 +293,7 @@ export const EDUCATION: EducationItem[] = [
     location: 'Bengaluru',
     degree: 'B.E. Information Science & Engineering',
     period: '2023 – 2027',
-    score: 'CGPA: 8.24 / 10',
+    score: 'CGPA: 8.29 / 10',
   },
   {
     institution: 'CBG Kardyal PU College',

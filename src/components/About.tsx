@@ -28,7 +28,7 @@ export function About() {
               <p>
                 I&apos;m a final-year <strong>Information Science and Engineering</strong>{' '}
                 student at SJB Institute of Technology, Bengaluru (graduating in
-                2027, CGPA 8.24/10). My work centers on designing clear,
+                2027, CGPA 8.29/10). My work centers on designing clear,
                 maintainable backend systems using <strong>Python</strong>,{' '}
                 <strong>Django</strong>, and <strong>Django REST Framework</strong>.
               </p>
