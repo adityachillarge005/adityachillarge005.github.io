@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Globe, Layers } from 'lucide-react';
 import { PROJECTS, SITE_CONFIG } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 import { ArchitecturePanel } from './ArchitecturePanel';
@@ -92,10 +92,9 @@ export function Projects() {
 
                         <div className="benchmark-table">
                           {project.benchmarks.entries.map((entry) => {
-                            const latencyWidth = Math.min(
-                              100,
-                              Math.round((entry.p95Ms / 12) * 100)
-                            );
+                            const latencyWidth =
+                              entry.barPct ??
+                              Math.min(100, Math.round((entry.p95Ms / 12) * 100));
                             return (
                               <div key={entry.algorithm} className="benchmark-row">
                                 <div className="benchmark-algo">
@@ -104,11 +103,15 @@ export function Projects() {
 
                                 <div className="benchmark-metrics">
                                   <div className="metric-cell">
-                                    <span className="metric-label">Throughput</span>
+                                    <span className="metric-label">
+                                      {entry.leftLabel ?? 'Throughput'}
+                                    </span>
                                     <span className="metric-value">{entry.rpsLabel}</span>
                                   </div>
                                   <div className="metric-cell">
-                                    <span className="metric-label">P95 Latency</span>
+                                    <span className="metric-label">
+                                      {entry.rightLabel ?? 'P95 Latency'}
+                                    </span>
                                     <span className="metric-value">{entry.p95Label}</span>
                                     <div className="metric-bar-track" aria-hidden="true">
                                       <div
@@ -163,6 +166,18 @@ export function Projects() {
                           {project.repoPlaceholderLabel}
                         </span>
                       </>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link"
+                      >
+                        <Globe size={15} aria-hidden="true" />
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
                     )}
                   </div>
 

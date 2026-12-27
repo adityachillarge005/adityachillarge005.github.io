@@ -16,6 +16,9 @@ export interface BenchmarkEntry {
   p95Ms: number;
   p95Label: string;
   barAccent: 'primary' | 'muted';
+  leftLabel?: string;
+  rightLabel?: string;
+  barPct?: number;
 }
 
 export interface ProjectItem {
@@ -32,6 +35,7 @@ export interface ProjectItem {
    * Kept as null to avoid fabricating unverified links.
    */
   repoUrl: string | null;
+  liveUrl?: string | null;
   repoPlaceholderLabel: string;
   benchmarks?: {
     caption: string;
@@ -111,7 +115,7 @@ export const FOCUS_AREAS = [
     index: '02',
     title: 'Relational Databases',
     description:
-      'Normalized PostgreSQL schema design, optimized raw SQL retrieval queries, document versioning, and access analytics.',
+      'Normalized PostgreSQL schema design, full-text search ranking, optimized SQL retrieval queries, document versioning, and access analytics.',
   },
   {
     index: '03',
@@ -136,7 +140,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Tools',
-    items: ['Git', 'GitHub'],
+    items: ['Git', 'GitHub', 'Locust', 'Railway'],
   },
   {
     category: 'Data Science Libraries',
@@ -214,20 +218,71 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'docuvault',
     index: 'Project 02',
-    domain: 'Database Engineering · Document Systems',
+    domain: 'Full-Stack · Document Retrieval & Analytics',
     title: 'DocuVault – SQL-Based Document Retrieval & Analytics System',
     summary:
-      'Developed a Django-based document management platform supporting document uploads, categorization, tagging, and retrieval.',
-    stack: ['Python', 'Django', 'PostgreSQL', 'SQL'],
+      'Built and deployed a PostgreSQL-powered document management platform with JWT/RBAC authentication, PDF/DOCX/TXT text extraction, full-text search, version control, audit logging, and a custom Django-template web UI.',
+    stack: [
+      'Python',
+      'Django',
+      'Django REST Framework',
+      'PostgreSQL',
+      'JWT',
+      'PyMuPDF',
+      'JavaScript',
+      'Locust',
+      'Railway',
+    ],
     highlights: [
-      'Designed a normalized relational database schema in PostgreSQL to model documents, categories, tags, versions, and access records.',
-      'Implemented optimized SQL queries for fast, structured document retrieval.',
-      'Built advanced document filtering and search across metadata and classifications.',
-      'Implemented document version management combining Django ORM workflows with raw SQL.',
-      'Created SQL-based analytics to track document activity, category distribution, and user access patterns.',
+      'Designed a normalized PostgreSQL schema for users, categories, tags, documents, sequential versions, and view/download access audit logs.',
+      'Implemented JWT authentication with token blacklisting and role-based permissions (Admin & Employee) enforced on the backend.',
+      'Added automated text extraction for PDF (PyMuPDF), DOCX (python-docx), and TXT uploads with atomic versioned writes and row-level locking.',
+      'Built metadata search, filtering, sorting, pagination, soft deletion, and ranked PostgreSQL full-text search (SearchVector, SearchQuery, SearchRank).',
+      'Created SQL-based analytics endpoints for active document counts, category distribution, uploader activity, and most viewed/downloaded documents.',
+      'Designed a Swiss-editorial Django Templates + Vanilla JS frontend with single-flight silent JWT refresh and dependency-free SVG charts.',
+      'Deployed on Railway with Gunicorn, WhiteNoise, and managed PostgreSQL connected to GitHub for automatic deploys on push.',
     ],
     repoUrl: 'https://github.com/adityachillarge005/DocuVault',
+    liveUrl: 'https://docuvault-web-production.up.railway.app',
     repoPlaceholderLabel: 'Repository URL — Add Link',
+    benchmarks: {
+      caption: 'Measured local Locust 2.48.0 results · 0 failures across all runs · wait 1–3s',
+      entries: [
+        {
+          algorithm: '10 Concurrent Users',
+          rps: 1080,
+          rpsLabel: '1,080 reqs',
+          p95Ms: 70.38,
+          p95Label: '70.38 ms avg',
+          leftLabel: 'Total Requests',
+          rightLabel: 'Avg Latency',
+          barPct: Math.round((70.38 / 100) * 100),
+          barAccent: 'primary',
+        },
+        {
+          algorithm: '25 Concurrent Users',
+          rps: 1352,
+          rpsLabel: '1,352 reqs',
+          p95Ms: 84.15,
+          p95Label: '84.15 ms avg',
+          leftLabel: 'Total Requests',
+          rightLabel: 'Avg Latency',
+          barPct: Math.round((84.15 / 100) * 100),
+          barAccent: 'muted',
+        },
+        {
+          algorithm: '50 Concurrent Users',
+          rps: 2106,
+          rpsLabel: '2,106 reqs',
+          p95Ms: 93.83,
+          p95Label: '93.83 ms avg',
+          leftLabel: 'Total Requests',
+          rightLabel: 'Avg Latency',
+          barPct: Math.round((93.83 / 100) * 100),
+          barAccent: 'primary',
+        },
+      ],
+    },
     architectureType: 'docuvault',
   },
 ];
